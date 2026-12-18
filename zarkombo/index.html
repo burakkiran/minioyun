@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c16">
+<meta name="description" content="ZARKOMBO — roguelike zar kombo tahtası">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ZARKOMBO</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brandBox">
+      <div class="brand" aria-label="ZARKOMBO">ZAR<span>KOMBO</span></div>
+      <div class="modeTag" id="modeTag"></div>
+    </div>
+    <div class="topBtns">
+      <button class="iconBtn" id="btnLang" type="button" aria-label="Dil / Language">EN</button>
+      <button class="iconBtn" id="btnMute" type="button" aria-label="Ses">🔊</button>
+      <button class="iconBtn" id="btnHelp" type="button" aria-label="Yardım">?</button>
+      <button class="iconBtn" id="btnMenu" type="button" aria-label="Menü">☰</button>
+    </div>
+  </header>
+
+  <section class="hud">
+    <div class="stat"><span class="lbl" data-i18n="round">Tur</span><b id="hudRound">1</b></div>
+    <div class="goal">
+      <div class="goalTop"><b id="hudScore">0</b><span class="slash">/</span><span id="hudTarget">0</span></div>
+      <div class="bar"><i id="hudBar"></i></div>
+      <div class="goalSub"><span id="bossTag"></span><span id="totalTag"></span></div>
+    </div>
+    <div class="stat"><span class="lbl" data-i18n="moves">Hamle</span><b id="hudMoves">0</b></div>
+  </section>
+
+  <section class="relicBar" id="relicBar" aria-label="Relikler"></section>
+
+  <main class="boardWrap" id="boardWrap">
+    <canvas id="board" aria-label="Oyun tahtası"></canvas>
+    <div class="banner" id="banner"></div>
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <section class="handRow">
+    <div class="handSlots" id="handSlots">
+      <button class="slot" type="button" data-slot="0"><canvas></canvas><kbd>1</kbd></button>
+      <button class="slot" type="button" data-slot="1"><canvas></canvas><kbd>2</kbd></button>
+      <button class="slot" type="button" data-slot="2"><canvas></canvas><kbd>3</kbd></button>
+    </div>
+    <button class="slot holdSlot" type="button" id="holdSlot"><canvas></canvas><kbd>H</kbd><span class="slotLbl" data-i18n="hold">Sakla</span></button>
+  </section>
+</div>
+
+<!-- Başlangıç -->
+<div class="modal" id="mStart" hidden>
+  <div class="card startCard">
+    <div class="logo">ZAR<span>KOMBO</span></div>
+    <p class="tagline" data-i18n="tagline">Roguelike kombo tahtası</p>
+    <canvas id="logoDice" class="logoDice" aria-hidden="true"></canvas>
+    <button class="btn primary" id="btnNormal" type="button" data-i18n="normal">Normal Oyun</button>
+    <button class="btn daily" id="btnDaily" type="button"><span data-i18n="daily">Günlük Seed</span> · <span id="dailyDate"></span></button>
+    <div class="bests"><span><span data-i18n="best">En iyi</span>: <b id="bestAll">0</b></span><span><span data-i18n="dailyBest">Bugünün en iyisi</span>: <b id="bestDaily">0</b></span></div>
+    <button class="btn ghost" id="btnHowto" type="button" data-i18n="howto">Nasıl Oynanır</button>
+  </div>
+</div>
+
+<!-- Yardım -->
+<div class="modal" id="mHelp" hidden>
+  <div class="card">
+    <h2 data-i18n="howto">Nasıl Oynanır</h2>
+    <ul class="helpList" id="helpList"></ul>
+    <p class="keys" id="helpKeys"></p>
+    <button class="btn primary" id="btnHelpClose" type="button" data-i18n="play">Oyna</button>
+  </div>
+</div>
+
+<!-- Relik seçimi -->
+<div class="modal" id="mRelic" hidden>
+  <div class="card relicCard">
+    <h2 id="relicTitle"></h2>
+    <p class="sub" id="relicSub"></p>
+    <div class="offers" id="offers"></div>
+    <div class="replace" id="replaceBox" hidden>
+      <p class="sub" data-i18n="replaceTitle"></p>
+      <div class="replaceList" id="replaceList"></div>
+      <button class="btn ghost" id="btnReplaceCancel" type="button" data-i18n="cancel">Vazgeç</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnReroll" type="button"></button>
+      <button class="btn ghost" id="btnSkip" type="button" data-i18n="skip">Geç</button>
+    </div>
+  </div>
+</div>
+
+<!-- Oyun sonu -->
+<div class="modal" id="mOver" hidden>
+  <div class="card">
+    <h2 id="overTitle"></h2>
+    <p class="sub" id="overSub"></p>
+    <div class="overStats" id="overStats"></div>
+    <div class="row">
+      <button class="btn primary" id="btnAgain" type="button" data-i18n="again">Tekrar Oyna</button>
+      <button class="btn ghost" id="btnOverMenu" type="button" data-i18n="menu">Menü</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3b1d10">
+<meta name="description" content="ÇAYI DÖKME! — Tepsiyi dengede tut, engelleri atla, tek damla bile dökme.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ÇAYI DÖKME!</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="i18n.js"></script>
+<script defer src="physics.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<div id="app">
+  <canvas id="cv" aria-label="ÇAYI DÖKME! oyun alanı"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div id="hudDist" class="hud-big">0 m</div>
+      <div class="hud-small"><span id="hudScoreL" data-i18n="score">Puan</span> <b id="hudScore">0</b> · 😱 <b id="hudMilim">0</b></div>
+    </div>
+    <div id="hudMode" class="hud-mode"></div>
+  </div>
+
+  <div id="topbar">
+    <button id="btnLang" class="pill" aria-label="TR / EN"><span class="on">TR</span>/<span>EN</span></button>
+    <button id="btnMute" class="pill" aria-label="Ses">🔊</button>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="card">
+      <div class="logo" aria-hidden="true">☕</div>
+      <h1 id="title" data-i18n="title">ÇAYI DÖKME!</h1>
+      <p class="tag" data-i18n="tagline"></p>
+      <div class="btns">
+        <button id="btnPlay" class="btn primary" data-i18n="playNormal">OYNA</button>
+        <button id="btnDaily" class="btn daily"><span data-i18n="playDaily">GÜNLÜK PARKUR</span><small id="dailyDate"></small></button>
+      </div>
+      <div class="bests">
+        <div><span data-i18n="best">En iyi</span>: <b id="bestNormal">—</b></div>
+        <div><span data-i18n="bestDaily">Bugünün en iyisi</span>: <b id="bestDaily">—</b></div>
+      </div>
+      <p class="hint desk" data-i18n="hintDesk"></p>
+      <p class="hint mob" data-i18n="hintMobile"></p>
+      <label class="gyro mob"><input type="checkbox" id="chkGyro"> 📱 <span data-i18n="gyro">Jiroskop</span></label>
+    </div>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <div class="card">
+      <h2 data-i18n="gameOver">ÇAY DÖKÜLDÜ!</h2>
+      <p id="reason" class="reason"></p>
+      <div id="newBest" class="newbest hidden" data-i18n="newBest">YENİ REKOR!</div>
+      <div class="stats">
+        <div><b id="oDist">0</b><span>m</span></div>
+        <div><b id="oScore">0</b><span data-i18n="score">Puan</span></div>
+        <div><b id="oMilim">0</b><span data-i18n="milim">Milim</span></div>
+      </div>
+      <pre id="shareTxt" class="share"></pre>
+      <div class="btns">
+        <button id="btnCopy" class="btn copy" data-i18n="copy">Skoru Kopyala</button>
+        <button id="btnRetry" class="btn primary" data-i18n="retry">TEKRAR (R)</button>
+        <button id="btnMenu" class="btn ghost" data-i18n="menu">MENÜ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div id="tiltZone"><div id="tiltKnob"></div><div id="tiltTrack"></div></div>
+    <button id="btnJump" aria-label="Zıpla"><span data-i18n="jump">ZIPLA</span></button>
+  </div>
+</div>
+</body>
+</html>

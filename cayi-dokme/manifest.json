@@ -1,0 +1,15 @@
+{
+  "name": "ÇAYI DÖKME! / DON'T SPILL!",
+  "short_name": "ÇAYI DÖKME!",
+  "description": "Tepsiyi dengede tut, engelleri atla, tek damla bile dökme!",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#2a1409",
+  "theme_color": "#3b1d10",
+  "lang": "tr",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

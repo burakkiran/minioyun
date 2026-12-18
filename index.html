@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<meta name="description" content="Minioyun — Kurulumsuz, 0 TL, PC ve mobil uyumlu 3 mini tarayıcı oyunu: ZARKOMBO, ÇAYI DÖKME!, ASANSÖRDE GÖZ TEMASI!">
+<title>Minioyun — Mini Tarayıcı Oyunları</title>
+<link rel="icon" href="./zarkombo/icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #080b14;
+    --bg-card: #111827;
+    --bg-card-hover: #162033;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent-a: #38bdf8;
+    --accent-b: #f59e0b;
+    --accent-c: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background:
+      radial-gradient(900px 480px at 15% -5%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(760px 420px at 85% 5%, rgba(245, 158, 11, 0.11), transparent 60%),
+      radial-gradient(800px 500px at 50% 105%, rgba(244, 63, 94, 0.10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 18px 44px;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+  }
+  .langBtn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(17, 24, 39, 0.85);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: border-color 0.18s ease, transform 0.15s ease, background 0.18s ease;
+  }
+  .langBtn:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    background: rgba(30, 41, 59, 0.9);
+    transform: translateY(-1px);
+  }
+  .hero {
+    margin-bottom: 28px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 0;
+    max-width: 640px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    flex: 1;
+    align-items: stretch;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)), var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent-a));
+    opacity: 0.85;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-4px);
+    background: var(--bg-card-hover);
+    border-color: var(--card-border, rgba(56, 189, 248, 0.5));
+    box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.75);
+    outline: none;
+  }
+  .cardHead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .iconWrap {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .iconWrap img {
+    width: 48px;
+    height: 48px;
+    display: block;
+    object-fit: contain;
+  }
+  .cardTitle {
+    margin: 0 0 3px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  .cardGenre {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--card-accent, var(--accent-a));
+  }
+  .cardDesc {
+    margin: 0 0 16px;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: var(--text);
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .card:hover .cta {
+    background: var(--card-accent, var(--accent-a));
+    border-color: transparent;
+    color: #081018;
+  }
+  .card-zar { --card-accent: #38bdf8; --card-border: rgba(56, 189, 248, 0.55); }
+  .card-cay { --card-accent: #f59e0b; --card-border: rgba(245, 158, 11, 0.55); }
+  .card-asansor { --card-accent: #f43f5e; --card-border: rgba(244, 63, 94, 0.55); }
+  footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span>MINIOYUN</span></div>
+    <button class="langBtn" id="langToggle" type="button" aria-label="Dil değiştir">EN</button>
+  </header>
+
+  <section class="hero">
+    <div class="pill" data-t="pill">0 Kurulum · PC &amp; Mobil · PWA Hazır</div>
+    <h1 data-t="heroTitle">Tek Tıkla Oyna: 3 Mini Deney</h1>
+    <p class="sub" data-t="heroSub">İndirme yok, reklam yok. Tarayıcıdan anında aç, Günlük Seed ile arkadaşlarınla yarış, istersen telefonunda Ana Ekrana Ekle.</p>
+  </section>
+
+  <main class="grid">
+    <a class="card card-zar" href="./zarkombo/">
+      <div>
+        <div class="cardHead">
+          <div class="iconWrap"><img src="./zarkombo/icon.svg" alt="ZARKOMBO"></div>
+          <div>
+            <h2 class="cardTitle">ZARKOMBO</h2>
+            <div class="cardGenre" data-t="zarGenre">Roguelike Kombo Tahtası</div>
+          </div>
+        </div>
+        <p class="cardDesc" data-t="zarDesc">5×5 tahtada zarları birleştir, zincirleme patlamalar kur ve her tur kural bozan reliklerle skoru katla.</p>
+      </div>
+      <div>
+        <div class="tags">
+          <span class="tag" data-t="tagDaily">Günlük Seed</span>
+          <span class="tag" data-t="tagMobile">Mobil &amp; PC</span>
+          <span class="tag" data-t="tagAudio">Sesli</span>
+        </div>
+        <div class="cta"><span data-t="play">Oyna</span><span aria-hidden="true">→</span></div>
+      </div>
+    </a>
+
+    <a class="card card-cay" href="./cayi-dokme/">
+      <div>
+        <div class="cardHead">
+          <div class="iconWrap"><img src="./cayi-dokme/icon.svg" alt="ÇAYI DÖKME!"></div>
+          <div>
+            <h2 class="cardTitle" data-t="cayTitle">ÇAYI DÖKME!</h2>
+            <div class="cardGenre" data-t="cayGenre">Fiziksel Denge Arcade</div>
+          </div>
+        </div>
+        <p class="cardDesc" data-t="cayDesc">Kasisler, kediler ve rüzgara karşı tepsiyi dengede tut. Her 50 metrede yeni bardak ve şekerlik ekleniyor!</p>
+      </div>
+      <div>
+        <div class="tags">
+          <span class="tag" data-t="tagDaily">Günlük Seed</span>
+          <span class="tag" data-t="tagMobile">Mobil &amp; PC</span>
+          <span class="tag" data-t="tagAudio">Sesli</span>
+        </div>
+        <div class="cta"><span data-t="play">Oyna</span><span aria-hidden="true">→</span></div>
+      </div>
+    </a>
+
+    <a class="card card-asansor" href="./asansor/">
+      <div>
+        <div class="cardHead">
+          <div class="iconWrap"><img src="./asansor/icon.svg" alt="ASANSÖRDE GÖZ TEMASI!"></div>
+          <div>
+            <h2 class="cardTitle" data-t="asansorTitle">ASANSÖRDE GÖZ TEMASI!</h2>
+            <div class="cardGenre" data-t="asansorGenre">Sosyal Anksiyete Hayatta Kalma</div>
+          </div>
+        </div>
+        <p class="cardDesc" data-t="asansorDesc">Patron, komşu teyze ve eski sevgiliyle 0.55 sn göz göze gelmeden 30. kata çık. Telefon şarjın sadece %15!</p>
+      </div>
+      <div>
+        <div class="tags">
+          <span class="tag" data-t="tagDaily">Günlük Seed</span>
+          <span class="tag" data-t="tagMobile">Mobil &amp; PC</span>
+          <span class="tag" data-t="tagAudio">Sesli</span>
+        </div>
+        <div class="cta"><span data-t="play">Oyna</span><span aria-hidden="true">→</span></div>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <span data-t="footLeft">Saf HTML5 Canvas + WebAudio · Çevrimdışı PWA desteği</span>
+    <span data-t="footRight">TR / EN destekli</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var T = {
+    tr: {
+      pageTitle: "Minioyun — Mini Tarayıcı Oyunları",
+      btn: "EN",
+      pill: "0 Kurulum · PC & Mobil · PWA Hazır",
+      heroTitle: "Tek Tıkla Oyna: 3 Mini Deney",
+      heroSub: "İndirme yok, reklam yok. Tarayıcıdan anında aç, Günlük Seed ile arkadaşlarınla yarış, istersen telefonunda Ana Ekrana Ekle.",
+      zarGenre: "Roguelike Kombo Tahtası",
+      zarDesc: "5×5 tahtada zarları birleştir, zincirleme patlamalar kur ve her tur kural bozan reliklerle skoru katla.",
+      cayTitle: "ÇAYI DÖKME!",
+      cayGenre: "Fiziksel Denge Arcade",
+      cayDesc: "Kasisler, kediler ve rüzgara karşı tepsiyi dengede tut. Her 50 metrede yeni bardak ve şekerlik ekleniyor!",
+      asansorTitle: "ASANSÖRDE GÖZ TEMASI!",
+      asansorGenre: "Sosyal Anksiyete Hayatta Kalma",
+      asansorDesc: "Patron, komşu teyze ve eski sevgiliyle 0.55 sn göz göze gelmeden 30. kata çık. Telefon şarjın sadece %15!",
+      tagDaily: "Günlük Seed",
+      tagMobile: "Mobil & PC",
+      tagAudio: "Sesli",
+      play: "Oyna",
+      footLeft: "Saf HTML5 Canvas + WebAudio · Çevrimdışı PWA desteği",
+      footRight: "TR / EN destekli"
+    },
+    en: {
+      pageTitle: "Minioyun — Mini Browser Games",
+      btn: "TR",
+      pill: "Zero Install · PC & Mobile · PWA Ready",
+      heroTitle: "Play in One Click: 3 Mini Games",
+      heroSub: "No downloads, no ads. Launch straight in your browser, compete on the Daily Seed, or Add to Home Screen on mobile.",
+      zarGenre: "Roguelike Combo Board",
+      zarDesc: "Merge dice on a 5×5 board, trigger chain cascades, and bend the rules each round with powerful relics.",
+      cayTitle: "DON'T SPILL!",
+      cayGenre: "Physics Balance Arcade",
+      cayDesc: "Balance the tray over bumps, cats, and gusts of wind. A new tea glass or sugar bowl lands every 50 meters!",
+      asansorTitle: "AVOID EYE CONTACT!",
+      asansorGenre: "Social Anxiety Survival",
+      asansorDesc: "Reach floor 30 without locking eyes for 0.55s with your boss, neighbor, or ex. Your phone only has 15% battery!",
+      tagDaily: "Daily Seed",
+      tagMobile: "Mobile & PC",
+      tagAudio: "Audio",
+      play: "Play",
+      footLeft: "Pure HTML5 Canvas + WebAudio · Offline PWA support",
+      footRight: "TR / EN supported"
+    }
+  };
+  var lang = "tr";
+  try {
+    var saved = localStorage.getItem("minioyun.lang");
+    if (saved === "en" || saved === "tr") lang = saved;
+  } catch (e) {}
+
+  function apply() {
+    var d = T[lang];
+    document.documentElement.lang = lang;
+    document.title = d.pageTitle;
+    document.getElementById("langToggle").textContent = d.btn;
+    var els = document.querySelectorAll("[data-t]");
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute("data-t");
+      if (d[k]) els[i].textContent = d[k];
+    }
+  }
+
+  document.getElementById("langToggle").addEventListener("click", function () {
+    lang = lang === "tr" ? "en" : "tr";
+    try { localStorage.setItem("minioyun.lang", lang); } catch (e) {}
+    apply();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "ASANSÖRDE GÖZ TEMASI!",
+  "short_name": "Göz Teması",
+  "description": "Kalabalık asansörde kimseyle göz göze gelmeden 30. kata çık!",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1d22",
+  "theme_color": "#1b1d22",
+  "lang": "tr",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

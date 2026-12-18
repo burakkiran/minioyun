@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1b1d22">
+<meta name="description" content="Kalabalık asansörde kimseyle göz göze gelmeden 30. kata çık! Sosyal anksiyete hayatta kalma oyunu.">
+<title>ASANSÖRDE GÖZ TEMASI!</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="render.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><span class="logo">🛗</span><span id="title" data-i18n="title">ASANSÖRDE GÖZ TEMASI!</span></div>
+    <div class="tools">
+      <button id="btnMode" class="chip" type="button" aria-label="Mod">Normal</button>
+      <button id="btnMusic" class="chip icon" type="button" aria-label="Müzik">🎵</button>
+      <button id="btnLang" class="chip lang" type="button" aria-label="Dil / Language">EN</button>
+    </div>
+  </header>
+  <div id="hud">
+    <div class="stat"><span>🏢</span><b id="hFloor">1/30</b></div>
+    <div class="stat bat"><span>🔋</span><div class="batbar"><i id="hBatFill"></i></div><b id="hBat">%15</b></div>
+    <div class="stat"><span>😅</span><b id="hSweat">0</b></div>
+    <div class="stat"><span>⭐</span><b id="hScore">0</b></div>
+  </div>
+  <main id="stage">
+    <canvas id="cv" aria-label="Asansör kabini"></canvas>
+    <div id="toasts" aria-live="polite"></div>
+
+    <section id="menu" class="overlay show">
+      <div class="card">
+        <div class="menuIcon">🛗👀</div>
+        <h1 data-i18n="title">ASANSÖRDE GÖZ TEMASI!</h1>
+        <p class="sub" data-i18n="subtitle">Sosyal Anksiyete Hayatta Kalma</p>
+        <ul id="howto"></ul>
+        <div class="modeRow">
+          <button type="button" class="seg" data-mode="normal" data-i18n="normal">Normal</button>
+          <button type="button" class="seg" data-mode="daily" data-i18n="daily">Günlük</button>
+        </div>
+        <p id="bestLine" class="best"></p>
+        <button id="btnStart" type="button" class="big" data-i18n="start">BAŞLA</button>
+      </div>
+    </section>
+
+    <section id="over" class="overlay">
+      <div class="burst" id="pat">PAT!</div>
+      <div class="bubble">
+        <div class="who" id="overWho">👔 Patron</div>
+        <div class="quote" id="overQuote">"..."</div>
+      </div>
+      <div class="card result">
+        <h2 id="overTitle">ZORUNLU SOHBET BAŞLADI</h2>
+        <p class="go" data-i18n="gameOver">OYUN BİTTİ!</p>
+        <p id="newBest" class="newbest" data-i18n="newBest">YENİ REKOR!</p>
+        <pre id="shareText"></pre>
+        <div class="row">
+          <button id="btnRetry" type="button" class="big" data-i18n="restart">Tekrar (R)</button>
+          <button id="btnCopy" type="button" class="big alt" data-i18n="copy">Skoru Kopyala</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="controls">
+    <p id="hint" class="hint"></p>
+    <button id="btnPhone" type="button" aria-label="Telefon">
+      <span class="ph">📱</span><span class="lbl" data-i18n="phone">TELEFON</span><span class="pb" id="phoneBat">%15</span>
+    </button>
+  </footer>
+</div>
+<noscript>Bu oyun JavaScript gerektirir.</noscript>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1b1d22"/>
+  <rect x="86" y="70" width="340" height="380" rx="24" fill="#9aa0a8"/>
+  <rect x="150" y="96" width="212" height="56" rx="10" fill="#120708"/>
+  <text x="256" y="138" font-family="Courier New, monospace" font-size="44" font-weight="700" fill="#ff3b30" text-anchor="middle">▲ 30</text>
+  <rect x="112" y="172" width="288" height="252" rx="10" fill="#7a2e33"/>
+  <path d="M256 300 L120 230 L120 370 Z" fill="#5abeff" opacity=".45"/>
+  <path d="M256 300 L392 230 L392 370 Z" fill="#ff3c50" opacity=".45"/>
+  <line x1="190" y1="300" x2="322" y2="300" stroke="#ff2d55" stroke-width="10" stroke-dasharray="20 12" stroke-linecap="round"/>
+  <circle cx="180" cy="300" r="46" fill="#f3cba8"/>
+  <circle cx="332" cy="300" r="46" fill="#f1c9a5"/>
+  <circle cx="190" cy="294" r="13" fill="#fff"/><circle cx="214" cy="294" r="13" fill="#fff"/>
+  <circle cx="196" cy="294" r="7" fill="#111"/><circle cx="220" cy="294" r="7" fill="#111"/>
+  <circle cx="298" cy="294" r="13" fill="#fff"/><circle cx="322" cy="294" r="13" fill="#fff"/>
+  <circle cx="292" cy="294" r="7" fill="#111"/><circle cx="316" cy="294" r="7" fill="#111"/>
+  <path d="M150 262 q8 -16 16 0 q-8 12 -16 0z" fill="#7fd3ff"/>
+</svg>
