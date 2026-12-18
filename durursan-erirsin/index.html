@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06101c">
+<meta name="description" content="Hareket = Zaman. Durursan erirsin! Tek parmakla oynanan neon refleks oyunu.">
+<title>DURURSAN ERİRSİN! · MOVE OR MELT!</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+<script>
+  // file:// altında manifest CORS hatası vermesin diye yalnız http(s)'de eklenir
+  if (location.protocol !== 'file:') {
+    var l = document.createElement('link'); l.rel = 'manifest'; l.href = './manifest.json';
+    document.head.appendChild(l);
+  }
+</script>
+<script defer src="./engine.js"></script>
+<script defer src="./game.js"></script>
+</head>
+<body>
+<canvas id="cv" aria-label="Oyun alanı"></canvas>
+
+<div id="hud" class="hud hidden">
+  <div class="hud-left">
+    <div id="hDist" class="h-dist">0 m</div>
+    <div id="hScore" class="h-score">⭐ 0</div>
+  </div>
+  <div class="hud-mid">
+    <div class="sizebar"><div id="hSize" class="sizefill"></div></div>
+    <div id="hPhase" class="h-phase"></div>
+  </div>
+  <div class="hud-right-spacer"></div>
+</div>
+
+<div class="topbar">
+  <button id="bLang" class="pill" type="button" aria-label="Dil / Language"><b data-l="tr">TR</b> / <b data-l="en">EN</b></button>
+  <button id="bSound" class="pill" type="button" aria-label="Ses">🔊</button>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="panel">
+    <h1 id="mTitle" class="title">DURURSAN ERİRSİN!</h1>
+    <p id="mTag" class="tag"></p>
+    <ul id="mRules" class="rules"></ul>
+    <div class="modes">
+      <button id="bDaily" class="btn primary" type="button"></button>
+      <button id="bFree" class="btn" type="button"></button>
+    </div>
+    <p id="mBest" class="best"></p>
+    <p id="mCtl" class="ctl"></p>
+  </div>
+</div>
+
+<div id="over" class="overlay hidden">
+  <div class="panel">
+    <h2 id="oTitle" class="title small"></h2>
+    <p id="oRecord" class="record hidden"></p>
+    <div class="stats">
+      <div><span id="oDist">0</span><small>m</small></div>
+      <div><span id="oScore">0</span><small>⭐</small></div>
+      <div><span id="oGraze">0</span><small id="oGrazeL">❄️</small></div>
+    </div>
+    <pre id="oCard" class="card"></pre>
+    <div class="modes">
+      <button id="bCopy" class="btn primary" type="button"></button>
+      <button id="bRetry" class="btn" type="button"></button>
+    </div>
+    <button id="bMenu" class="link" type="button"></button>
+    <p id="oHint" class="ctl"></p>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+</body>
+</html>

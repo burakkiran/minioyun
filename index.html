@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090d16">
-<meta name="description" content="Minioyun — Kurulumsuz, 0 TL, PC ve mobil uyumlu 3 mini tarayıcı oyunu: ZARKOMBO, ÇAYI DÖKME!, ASANSÖRDE GÖZ TEMASI!">
+<meta name="description" content="Minioyun — Kurulumsuz, 0 TL, PC ve mobil uyumlu 4 mini tarayıcı oyunu: ZARKOMBO, ÇAYI DÖKME!, ASANSÖRDE GÖZ TEMASI!, DURURSAN ERİRSİN!">
 <title>Minioyun — Mini Tarayıcı Oyunları</title>
 <link rel="icon" href="./zarkombo/icon.svg" type="image/svg+xml">
 <style>
@@ -112,7 +112,7 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     flex: 1;
     align-items: stretch;
@@ -222,6 +222,7 @@
   .card-zar { --card-accent: #38bdf8; --card-border: rgba(56, 189, 248, 0.55); }
   .card-cay { --card-accent: #f59e0b; --card-border: rgba(245, 158, 11, 0.55); }
   .card-asansor { --card-accent: #f43f5e; --card-border: rgba(244, 63, 94, 0.55); }
+  .card-erirsin { --card-accent: #fb923c; --card-border: rgba(251, 146, 60, 0.55); }
   footer {
     margin-top: 32px;
     padding-top: 16px;
@@ -233,7 +234,7 @@
     color: var(--muted);
     font-size: 0.82rem;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 720px) {
     .grid { grid-template-columns: 1fr; }
   }
 </style>
@@ -247,7 +248,7 @@
 
   <section class="hero">
     <div class="pill" data-t="pill">0 Kurulum · PC &amp; Mobil · PWA Hazır</div>
-    <h1 data-t="heroTitle">Tek Tıkla Oyna: 3 Mini Deney</h1>
+    <h1 data-t="heroTitle">Tek Tıkla Oyna: 4 Mini Deney</h1>
     <p class="sub" data-t="heroSub">İndirme yok, reklam yok. Tarayıcıdan anında aç, Günlük Seed ile arkadaşlarınla yarış, istersen telefonunda Ana Ekrana Ekle.</p>
   </section>
 
@@ -314,6 +315,27 @@
         <div class="cta"><span data-t="play">Oyna</span><span aria-hidden="true">→</span></div>
       </div>
     </a>
+
+    <a class="card card-erirsin" href="./durursan-erirsin/">
+      <div>
+        <div class="cardHead">
+          <div class="iconWrap"><img src="./durursan-erirsin/icon.svg" alt="DURURSAN ERİRSİN!"></div>
+          <div>
+            <h2 class="cardTitle" data-t="erirsinTitle">DURURSAN ERİRSİN!</h2>
+            <div class="cardGenre" data-t="erirsinGenre">Zaman-Akış Arcade</div>
+          </div>
+        </div>
+        <p class="cardDesc" data-t="erirsinDesc">Hareket ettikçe zaman akar, durunca her şey donar ama gövden erir. Küçülerek dar geçitlerden süzül!</p>
+      </div>
+      <div>
+        <div class="tags">
+          <span class="tag" data-t="tagDaily">Günlük Seed</span>
+          <span class="tag" data-t="tagMobile">Mobil &amp; PC</span>
+          <span class="tag" data-t="tagAudio">Sesli</span>
+        </div>
+        <div class="cta"><span data-t="play">Oyna</span><span aria-hidden="true">→</span></div>
+      </div>
+    </a>
   </main>
 
   <footer>
@@ -329,7 +351,7 @@
       pageTitle: "Minioyun — Mini Tarayıcı Oyunları",
       btn: "EN",
       pill: "0 Kurulum · PC & Mobil · PWA Hazır",
-      heroTitle: "Tek Tıkla Oyna: 3 Mini Deney",
+      heroTitle: "Tek Tıkla Oyna: 4 Mini Deney",
       heroSub: "İndirme yok, reklam yok. Tarayıcıdan anında aç, Günlük Seed ile arkadaşlarınla yarış, istersen telefonunda Ana Ekrana Ekle.",
       zarGenre: "Roguelike Kombo Tahtası",
       zarDesc: "5×5 tahtada zarları birleştir, zincirleme patlamalar kur ve her tur kural bozan reliklerle skoru katla.",
@@ -339,6 +361,9 @@
       asansorTitle: "ASANSÖRDE GÖZ TEMASI!",
       asansorGenre: "Sosyal Anksiyete Hayatta Kalma",
       asansorDesc: "Patron, komşu teyze ve eski sevgiliyle 0.55 sn göz göze gelmeden 30. kata çık. Telefon şarjın sadece %15!",
+      erirsinTitle: "DURURSAN ERİRSİN!",
+      erirsinGenre: "Zaman-Akış Arcade",
+      erirsinDesc: "Hareket ettikçe zaman akar, durunca her şey donar ama gövden erir. Küçülerek dar geçitlerden süzül!",
       tagDaily: "Günlük Seed",
       tagMobile: "Mobil & PC",
       tagAudio: "Sesli",
@@ -350,7 +375,7 @@
       pageTitle: "Minioyun — Mini Browser Games",
       btn: "TR",
       pill: "Zero Install · PC & Mobile · PWA Ready",
-      heroTitle: "Play in One Click: 3 Mini Games",
+      heroTitle: "Play in One Click: 4 Mini Games",
       heroSub: "No downloads, no ads. Launch straight in your browser, compete on the Daily Seed, or Add to Home Screen on mobile.",
       zarGenre: "Roguelike Combo Board",
       zarDesc: "Merge dice on a 5×5 board, trigger chain cascades, and bend the rules each round with powerful relics.",
@@ -360,6 +385,9 @@
       asansorTitle: "AVOID EYE CONTACT!",
       asansorGenre: "Social Anxiety Survival",
       asansorDesc: "Reach floor 30 without locking eyes for 0.55s with your boss, neighbor, or ex. Your phone only has 15% battery!",
+      erirsinTitle: "MOVE OR MELT!",
+      erirsinGenre: "Time-Flow Arcade",
+      erirsinDesc: "Time only moves when you move; stop and everything freezes while your core melts. Shrink to thread tight gaps!",
       tagDaily: "Daily Seed",
       tagMobile: "Mobile & PC",
       tagAudio: "Audio",

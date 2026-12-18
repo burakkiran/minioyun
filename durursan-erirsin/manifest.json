@@ -1,0 +1,15 @@
+{
+  "name": "DURURSAN ERİRSİN! · MOVE OR MELT!",
+  "short_name": "Erirsin",
+  "description": "Hareket = Zaman. Durursan erirsin!",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05080f",
+  "theme_color": "#06101c",
+  "lang": "tr",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
