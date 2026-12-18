@@ -1,5 +1,5 @@
 /* YARIL! service worker — çevrimdışı oynanış. Yalnızca http(s) altında kaydedilir. */
-const CACHE = 'yaril-v1';
+const CACHE = 'yaril-v2';
 const ASSETS = ['./', './index.html', './style.css', './engine.js', './game.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {

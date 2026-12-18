@@ -16,8 +16,8 @@
     CRUSH_MIN_SEP: 55, GOLD_SEP: 97.5, CRYSTAL_R: 12, GOLD_R: 14,
     MILIM: 8, MILIM_PTS: 25, CRUSH_PTS: 100,
     M: 10,                       // 10 birim = 1 metre
-    V0: 250, VK: 0.18, VK2: 0.04, VMAX: 660,
-    SAW_R: 36, CLAMP_G: 40, TWIN_C: 30, TWIN_O: 118, LASER_HW: 2,
+    V0: 250, VK: 0.18, VK2: 0.1, VMAX: 660,
+    SAW_R: 36, CLAMP_G: 40, TWIN_C: 20, TWIN_O: 130, TWIN_FROM_M: 250, LASER_HW: 2,
     REACT: 0.16,
     PH_FACTOR: [1.6, 1.3, 1.3, 1.15],
     PH_MIN: [0.95, 0.6, 0.55, 0.45],
@@ -183,7 +183,8 @@
     for (var i = 0; i < fromSet.length; i++) for (var j = 0; j < toSet.length; j++) {
       var a = fromSet[i], b = toSet[j];
       if (Math.min(a[1], b[1]) - Math.max(a[0], b[0]) >= 4) return 0;
-      var t = b[0] > a[1] ? openTime(a[1], b[0] + 2) : snapTime(a[0] - b[1] + 2);
+      // hedef yukarıdaysa (ya da sınırda değiyorsa) açıl, aşağıdaysa birleş
+      var t = b[0] >= a[0] ? openTime(a[1], b[0] + 2) : snapTime(Math.max(0, a[0] - b[1] + 2));
       if (t < best) best = t;
     }
     return best;
@@ -211,7 +212,7 @@
     gold: function (st, r) { return [mk(st, 'cry', { gold: true })]; },
     saw: function (st, r) { return [mk(st, 'saw', { r: C.SAW_R, h: C.SAW_R })]; },
     clamp: function (st, r) { return [mk(st, 'clamp', { g: C.CLAMP_G, h: 30 + Math.floor(r() * 45) })]; },
-    twin: function (st, r) { return [mk(st, 'twin', { c: C.TWIN_C, o: C.TWIN_O, h: 24 + Math.floor(r() * 26) })]; },
+    twin: function (st, r) { return [mk(st, 'twin', { c: C.TWIN_C, o: C.TWIN_O, h: 14 + Math.floor(r() * 9) })]; },
     laser: function (st, r) {
       var opts = [[64], [52], [82], [44, 100]];
       return [mk(st, 'laser', { d: opts[Math.floor(r() * opts.length)], h: 50 + Math.floor(r() * 60) })];
@@ -235,6 +236,15 @@
   ];
   var SCRIPT = ['cry', 'clamp', 'saw'];
 
+  var TWIN_PATS = { twin: 1, twincry: 1, sawtwin: 1 };
+  // İkiz orta geçit desenleri yalnızca TWIN_FROM_M metreden sonra.
+  function poolAt(phase, m) {
+    var pool = POOLS[phase];
+    if (m >= C.TWIN_FROM_M) return pool;
+    var out = {};
+    for (var k in pool) if (!TWIN_PATS[k]) out[k] = pool[k];
+    return out;
+  }
   function pick(pool, r) {
     var tot = 0, k;
     for (k in pool) tot += pool[k];
@@ -258,6 +268,7 @@
       var gap = v * fairGapT(g.prevOut, o, tight, phase) + 2 * R;
       o.s = g.end + gap + o.h;
     }
+    if (!isFinite(o.s)) throw new Error('YARIL: geçersiz yerleşim (' + o.k + ')');
     g.end = o.s + o.h; g.prevOut = o.setOut;
     o.fairV = speedAt((o.s - o.h) / C.M);
     st.objs.push(o); st.course.push(o);
@@ -283,7 +294,7 @@
     var g = st.gen, r = g.rng;
     var m = (g.end === null ? 0 : g.end) / C.M;
     var phase = phaseAt(m);
-    var name = g.n < SCRIPT.length ? SCRIPT[g.n] : pick(POOLS[phase], r);
+    var name = g.n < SCRIPT.length ? SCRIPT[g.n] : pick(poolAt(phase, m), r);
     g.n++;
     if (name === 'corr') { placeCorridor(st, r, phase); return; }
     var res = PATTERNS[name](st, r);
