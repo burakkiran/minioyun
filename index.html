@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090d16">
-<meta name="description" content="Minioyun — Kurulumsuz, 0 TL, PC ve mobil uyumlu 4 mini tarayıcı oyunu: ZARKOMBO, ÇAYI DÖKME!, ASANSÖRDE GÖZ TEMASI!, DURURSAN ERİRSİN!">
+<meta name="description" content="Minioyun — Kurulumsuz, 0 TL, PC ve mobil uyumlu 5 mini tarayıcı oyunu: ZARKOMBO, ÇAYI DÖKME!, ASANSÖRDE GÖZ TEMASI!, DURURSAN ERİRSİN!, YARIL!">
 <title>Minioyun — Mini Tarayıcı Oyunları</title>
 <link rel="icon" href="./zarkombo/icon.svg" type="image/svg+xml">
 <style>
@@ -112,7 +112,7 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 18px;
     flex: 1;
     align-items: stretch;
@@ -223,6 +223,7 @@
   .card-cay { --card-accent: #f59e0b; --card-border: rgba(245, 158, 11, 0.55); }
   .card-asansor { --card-accent: #f43f5e; --card-border: rgba(244, 63, 94, 0.55); }
   .card-erirsin { --card-accent: #fb923c; --card-border: rgba(251, 146, 60, 0.55); }
+  .card-yaril { --card-accent: #22d3ee; --card-border: rgba(34, 211, 238, 0.55); }
   footer {
     margin-top: 32px;
     padding-top: 16px;
@@ -248,7 +249,7 @@
 
   <section class="hero">
     <div class="pill" data-t="pill">0 Kurulum · PC &amp; Mobil · PWA Hazır</div>
-    <h1 data-t="heroTitle">Tek Tıkla Oyna: 4 Mini Deney</h1>
+    <h1 data-t="heroTitle">Tek Tıkla Oyna: 5 Mini Deney</h1>
     <p class="sub" data-t="heroSub">İndirme yok, reklam yok. Tarayıcıdan anında aç, Günlük Seed ile arkadaşlarınla yarış, istersen telefonunda Ana Ekrana Ekle.</p>
   </section>
 
@@ -336,6 +337,27 @@
         <div class="cta"><span data-t="play">Oyna</span><span aria-hidden="true">→</span></div>
       </div>
     </a>
+
+    <a class="card card-yaril" href="./yaril/">
+      <div>
+        <div class="cardHead">
+          <div class="iconWrap"><img src="./yaril/icon.svg" alt="YARIL!"></div>
+          <div>
+            <h2 class="cardTitle" data-t="yarilTitle">YARIL!</h2>
+            <div class="cardGenre" data-t="yarilGenre">Tek Dokunuş Ritim &amp; Ezme</div>
+          </div>
+        </div>
+        <p class="cardDesc" data-t="yarilDesc">Basılı tut ikiye ayrıl, bırak mıknatıs gibi ortada çarpış ve kristalleri EZ! Tek parmak, sıfır hata.</p>
+      </div>
+      <div>
+        <div class="tags">
+          <span class="tag" data-t="tagDaily">Günlük Seed</span>
+          <span class="tag" data-t="tagMobile">Mobil &amp; PC</span>
+          <span class="tag" data-t="tagAudio">Sesli</span>
+        </div>
+        <div class="cta"><span data-t="play">Oyna</span><span aria-hidden="true">→</span></div>
+      </div>
+    </a>
   </main>
 
   <footer>
@@ -351,7 +373,7 @@
       pageTitle: "Minioyun — Mini Tarayıcı Oyunları",
       btn: "EN",
       pill: "0 Kurulum · PC & Mobil · PWA Hazır",
-      heroTitle: "Tek Tıkla Oyna: 4 Mini Deney",
+      heroTitle: "Tek Tıkla Oyna: 5 Mini Deney",
       heroSub: "İndirme yok, reklam yok. Tarayıcıdan anında aç, Günlük Seed ile arkadaşlarınla yarış, istersen telefonunda Ana Ekrana Ekle.",
       zarGenre: "Roguelike Kombo Tahtası",
       zarDesc: "5×5 tahtada zarları birleştir, zincirleme patlamalar kur ve her tur kural bozan reliklerle skoru katla.",
@@ -364,6 +386,9 @@
       erirsinTitle: "DURURSAN ERİRSİN!",
       erirsinGenre: "Zaman-Akış Arcade",
       erirsinDesc: "Hareket ettikçe zaman akar, durunca her şey donar ama gövden erir. Küçülerek dar geçitlerden süzül!",
+      yarilTitle: "YARIL!",
+      yarilGenre: "Tek Dokunuş Ritim & Ezme",
+      yarilDesc: "Basılı tut ikiye ayrıl, bırak mıknatıs gibi ortada çarpış ve kristalleri EZ! Tek parmak, sıfır hata.",
       tagDaily: "Günlük Seed",
       tagMobile: "Mobil & PC",
       tagAudio: "Sesli",
@@ -375,7 +400,7 @@
       pageTitle: "Minioyun — Mini Browser Games",
       btn: "TR",
       pill: "Zero Install · PC & Mobile · PWA Ready",
-      heroTitle: "Play in One Click: 4 Mini Games",
+      heroTitle: "Play in One Click: 5 Mini Games",
       heroSub: "No downloads, no ads. Launch straight in your browser, compete on the Daily Seed, or Add to Home Screen on mobile.",
       zarGenre: "Roguelike Combo Board",
       zarDesc: "Merge dice on a 5×5 board, trigger chain cascades, and bend the rules each round with powerful relics.",
@@ -388,6 +413,9 @@
       erirsinTitle: "MOVE OR MELT!",
       erirsinGenre: "Time-Flow Arcade",
       erirsinDesc: "Time only moves when you move; stop and everything freezes while your core melts. Shrink to thread tight gaps!",
+      yarilTitle: "SPLIT CORE!",
+      yarilGenre: "One-Touch Split & Crush",
+      yarilDesc: "Hold to split in two, release to snap back together and CRUSH crystals in the middle! One touch, zero mercy.",
       tagDaily: "Daily Seed",
       tagMobile: "Mobile & PC",
       tagAudio: "Audio",

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#07080c">
+<meta name="description" content="YARIL! — Basılı tut ikiye ayrıl, bırak ortada çarpış ve EZ! Tek dokunuşluk refleks oyunu.">
+<title>YARIL! — Tek Dokunuş</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./engine.js"></script>
+<script defer src="./game.js"></script>
+</head>
+<body>
+<div id="app">
+  <canvas id="cv" aria-label="Oyun alanı"></canvas>
+  <div id="frame">
+    <header id="hud">
+      <div class="hud-l">
+        <div id="hDist" class="big">0<small>m</small></div>
+        <div class="sub"><span data-i18n="score">Skor</span> <b id="hScore">0</b></div>
+      </div>
+      <div class="hud-c">
+        <div id="hMult" class="mult">×1</div>
+        <div id="hMode" class="sub"></div>
+      </div>
+      <div class="hud-r">
+        <button id="bLang" class="chip" type="button" aria-label="Dil / Language"><span data-l="tr">TR</span><i>/</i><span data-l="en">EN</span></button>
+        <button id="bMute" class="chip" type="button" aria-label="Ses">🔊</button>
+      </div>
+    </header>
+
+    <section id="ovStart" class="ov">
+      <div class="card">
+        <h1 id="title" class="title" data-i18n="title">YARIL!</h1>
+        <p class="tag" data-i18n-html="tagline">Basılı tut → <b>İKİYE AYRIL</b><br>Bırak → <b>ORTADA ÇARPIŞ &amp; EZ!</b></p>
+        <ul class="legend">
+          <li><i class="sw cy"></i><span data-i18n="lgCrystal">Kristal: ortada ez → kombo</span></li>
+          <li><i class="sw au"></i><span data-i18n="lgGold">Altın: geniş açılıp ez → ×3</span></li>
+          <li><i class="sw rd"></i><span data-i18n="lgRed">Kırmızı: asla değme!</span></li>
+        </ul>
+        <div class="modes" role="group">
+          <button class="mode" data-mode="daily" type="button"></button>
+          <button class="mode" data-mode="normal" type="button" data-i18n="modeNormal">Normal</button>
+        </div>
+        <p class="best"><span data-i18n="best">En iyi</span>: <b class="bestVal">0</b></p>
+        <p class="cta" data-i18n="ctaStart">Başlamak için BASILI TUT</p>
+        <p class="keys" data-i18n="keys">Space · Tık · W/↑ · Dokun</p>
+      </div>
+    </section>
+
+    <section id="ovOver" class="ov hidden">
+      <div class="card">
+        <h2 class="title sm" data-i18n="overTitle">PARÇALANDIN!</h2>
+        <p id="oCause" class="cause"></p>
+        <div class="stats">
+          <div><small data-i18n="stDist">Mesafe</small><b id="oDist">0m</b></div>
+          <div><small data-i18n="stCrush">Ezme</small><b id="oCrush">0</b></div>
+          <div><small data-i18n="stCombo">Maks Kombo</small><b id="oCombo">×1</b></div>
+          <div><small data-i18n="stScore">Skor</small><b id="oScore">0</b></div>
+        </div>
+        <p class="best"><span data-i18n="best">En iyi</span>: <b class="bestVal">0</b> <em id="oNew" class="new hidden" data-i18n="newBest">YENİ REKOR!</em></p>
+        <div class="modes" role="group">
+          <button class="mode" data-mode="daily" type="button"></button>
+          <button class="mode" data-mode="normal" type="button" data-i18n="modeNormal">Normal</button>
+        </div>
+        <div class="row">
+          <button id="bAgain" class="btn primary" type="button" data-i18n="again">↻ Tekrar (R)</button>
+          <button id="bCopy" class="btn" type="button" data-i18n="copy">📋 Skoru Kopyala</button>
+        </div>
+        <p class="keys" data-i18n="restartHint">Space / R / dokun → anında tekrar</p>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+</body>
+</html>

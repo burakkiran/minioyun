@@ -1,0 +1,15 @@
+{
+  "name": "YARIL! — Tek Dokunuş",
+  "short_name": "YARIL!",
+  "description": "Basılı tut ikiye ayrıl, bırak ortada çarpış ve EZ!",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05060a",
+  "theme_color": "#07080c",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
